@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Valentine 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* HEART BACKGROUND */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      to { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* MAIN CARD */
+    .proposal {
+      background: linear-gradient(145deg, #ffffff, #ffe6eb);
+      padding: 35px 25px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+      max-width: 380px;
+      animation: reveal 1.3s ease;
+      z-index: 2;
+    }
+
+    @keyframes reveal {
+      from { transform: scale(0.7) translateY(30px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff2f68;
+      font-size: 26px;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 10px rgba(255,77,109,0.4);
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* SINGLE GIF */
+    .photo {
+      margin-bottom: 20px;
+    }
+    .photo img {
+      width: 250px;   /* adjust as needed */
+      height: auto;   /* maintain aspect ratio */
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(255,77,109,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .photo img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(255,77,109,0.7);
+    }
+
+    /* RING ICON */
+    .ring {
+      font-size: 40px;
+      animation: shine 2s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shine {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @media (max-width: 480px) {
+      .proposal { width: 90%; }
+      .photo img { width: 180px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="proposal">
+    <div class="ring"><h1>Yeheyyy!!! <br> See you, my Valentine!<br>🥰🫵</h1></div>
+    <div class="photo">
+      <img src="ryan1.jpg" alt="">
+    </div>
+
+    <p></p>
+  </div>
+
+  <script>
+    function createHearts() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHearts, 50);
+  </script>
+
+</body>
+</html>
